@@ -1,0 +1,51 @@
+{% extends 'reservas/base.html' %}
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="fw-bold text-primary">Salas de Estudio</h1>
+    <p class="text-muted">Selecciona una sala para ver detalles o reservar.</p>
+</div>
+<div class="row g-4">
+    {% for sala in salas %}
+    <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-body text-center">
+                <div class="mb-3">
+                    {% if sala.esta_disponible %}
+                        <i class="fa-solid fa-door-open fa-3x text-success"></i>
+                    {% else %}
+                        <i class="fa-solid fa-door-closed fa-3x text-danger"></i>
+                    {% endif %}
+                </div>
+                <h4 class="fw-bold">{{ sala.nombre }}</h4>
+                <p class="text-muted">
+                    <i class="fa-solid fa-users me-1"></i> 
+                    Capacidad: {{ sala.capacidad }} personas
+                </p>
+                <hr>
+                {% if sala.esta_disponible %}
+                    <span class="badge bg-success mb-3 px-3 py-2">
+                        Disponible
+                    </span>
+                    <a href="{% url 'detalle_sala' sala.id %}"
+                    class="btn btn-primary w-100 mt-2">
+                        Reservar Ahora
+                    </a>
+                {% else %}
+                    <span class="badge bg-danger mb-3 px-3 py-2">
+                        Ocupada
+                    </span>
+                    <a href="{% url 'detalle_sala' sala.id %}"
+                    class="btn btn-outline-secondary w-100 mt-2">
+                        Ver Estado
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="text-center py-5">
+        <h4 class="text-muted">No hay salas disponibles.</h4>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
